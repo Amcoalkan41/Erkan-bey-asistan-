@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mühendis Erkan Alkan Asistanı — Özel Mühendislik ve Saha Yardımcısı</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --panel:#161b22;
+    --panel2:#1c2230;
+    --border:#30363d;
+    --text:#e6edf3;
+    --muted:#8b949e;
+    --blue:#38bdf8;
+    --orange:#f59e0b;
+    --green:#3fb950;
+    --red:#f85149;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  header{
+    background:linear-gradient(135deg,#161b22 0%,#1c2230 100%);
+    border-bottom:1px solid var(--border);
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    box-shadow:0 4px 20px rgba(0,0,0,.4);
+  }
+  .logo{
+    width:46px;height:46px;border-radius:12px;
+    background:linear-gradient(135deg,var(--blue),var(--orange));
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:800;color:#0d1117;
+    box-shadow:0 0 18px rgba(56,189,248,.35);
+  }
+  header h1{font-size:20px;font-weight:700;letter-spacing:.3px}
+  header h1 span{color:var(--blue)}
+  header p{font-size:12px;color:var(--muted)}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px}
+  nav.tabs{
+    display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;
+  }
+  nav.tabs button{
+    background:var(--panel);
+    color:var(--muted);
+    border:1px solid var(--border);
+    padding:10px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:13.5px;
+    font-weight:600;
+    transition:all .18s ease;
+    display:flex;align-items:center;gap:7px;
+  }
+  nav.tabs button:hover{border-color:var(--blue);color:var(--text)}
+  nav.tabs button.active{
+    background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(245,158,11,.12));
+    border-color:var(--blue);
+    color:var(--text);
+    box-shadow:0 0 14px rgba(56,189,248,.25);
+  }
+  .tab-panel{display:none;animation:fade .25s ease}
+  .tab-panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:18px;
+  }
+  .card h2{
+    font-size:16px;margin-bottom:4px;color:var(--text);
+    display:flex;align-items:center;gap:9px;
+  }
+  .card h2::before{
+    content:"";width:4px;height:18px;border-radius:3px;
+    background:linear-gradient(var(--blue),var(--orange));
+  }
+  .card .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+  .grid{display:grid;gap:14px}
+  .grid.c2{grid-template-columns:1fr 1fr}
+  .grid.c3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:720px){.grid.c2,.grid.c3{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+  input,select{
+    width:100%;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:9px;
+    padding:11px 13px;
+    font-size:14px;
+    outline:none;
+    transition:border-color .15s;
+  }
+  input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+  .conv-row{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;align-items:center;margin-bottom:10px}
+  .result{
+    background:linear-gradient(135deg,rgba(56,189,248,.1),rgba(245,158,11,.08));
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:15px;
+    color:var(--text);
+    min-height:48px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .result b{color:var(--blue);font-size:17px}
+  .result .orange{color:var(--orange)}
+  .pill{
+    display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;
+    background:rgba(56,189,248,.15);color:var(--blue);border:1px solid rgba(56,189,248,.3);
+  }
+  .btn{
+    background:linear-gradient(135deg,var(--blue),#0ea5e9);
+    color:#0d1117;border:none;border-radius:10px;
+    padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;
+    transition:transform .1s,box-shadow .15s;
+    width:100%;
+  }
+  .btn:hover{box-shadow:0 6px 20px rgba(56,189,248,.35);transform:translateY(-1px)}
+  .btn.orange{background:linear-gradient(135deg,var(--orange),#d97706)}
+  .btn.orange:hover{box-shadow:0 6px 20px rgba(245,158,11,.35)}
+  .radar-search{display:flex;gap:10px;margin-bottom:14px}
+  .radar-search input{flex:1}
+  .radar-search .btn{width:auto;white-space:nowrap}
+  .radar-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  @media(max-width:600px){.radar-links{grid-template-columns:1fr}}
+  .radar-links a{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--panel2);border:1px solid var(--border);
+    padding:15px 16px;border-radius:10px;text-decoration:none;color:var(--text);
+    font-weight:600;transition:all .15s;
+  }
+  .radar-links a:hover{border-color:var(--blue);box-shadow:0 0 14px rgba(56,189,248,.2)}
+  .radar-links a .tag{font-size:11px;color:var(--muted);font-weight:500}
+  .radar-links a.primary{border-color:var(--orange)}
+  .radar-links a.primary .name{color:var(--orange)}
+  .translated{
+    font-size:12.5px;color:var(--muted);margin-top:10px;
+    background:var(--panel2);border:1px dashed var(--border);
+    padding:10px 13px;border-radius:9px;word-break:break-word;
+  }
+  .translated b{color:var(--green)}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 10px}
+  .std-table{width:100%;border-collapse:collapse;font-size:14px}
+  .std-table th,.std-table td{
+    border:1px solid var(--border);
+    padding:10px 12px;text-align:left;
+  }
+  .std-table thead th{
+    background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(245,158,11,.1));
+    color:var(--text);font-weight:700;font-size:13px;
+  }
+  .std-table tbody tr:nth-child(even){background:var(--panel2)}
+  .std-table tbody tr:hover{background:rgba(56,189,248,.08)}
+  .std-table tbody td:first-child{font-weight:700;color:var(--blue)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BA</div>
+  <div>
+    <h1>Mühendis Erkan Alkan <span>Asistanı</span></h1>
+    <p>Özel Mühendislik ve Saha Yardımcısı</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs">
+    <button data-tab="t1" class="active">📐 Birim Çevirici</button>
+    <button data-tab="t2">⚖️ Malzeme & Metraj</button>
+    <button data-tab="t3">⚡ Elektrik & Güç</button>
+    <button data-tab="t4">📏 Eğim & Pisagor</button>
+    <button data-tab="t5">🛰️ Fiyat Radarı</button>
+    <button data-tab="t6">📋 Standart Tablolar</button>
+    <button data-tab="t7">📝 Saha Notu & Rapor</button>
+    <button data-tab="t8">🗣️ Toplantı Rusçası (100 Kelime)</button>
+  </nav>
+
+  <!-- 1) BİRİM ÇEVİRİCİ -->
+  <section class="tab-panel active" id="t1">
+    <div class="card">
+      <h2>Uzunluk</h2>
+      <div class="sub">mm · cm · m · inc · ft — anlık çift yönlü</div>
+      <div id="lenConv"></div>
+    </div>
+    <div class="card">
+      <h2>Basınç</h2>
+      <div class="sub">Bar · PSI · MPa · kPa</div>
+      <div id="presConv"></div>
+    </div>
+    <div class="card">
+      <h2>Kuvvet / Tork</h2>
+      <div class="sub">N · kN · kgf · Nm</div>
+      <div id="forceConv"></div>
+    </div>
+    <div class="card">
+      <h2>Hacim</h2>
+      <div class="sub">m³ · Litre</div>
+      <div id="volConv"></div>
+    </div>
+  </section>
+
+  <!-- 2) MALZEME & METRAJ -->
+  <section class="tab-panel" id="t2">
+    <div class="card">
+      <h2>Çelik / Demir Ağırlık</h2>
+      <div class="sub">Yoğunluk 7.85 g/cm³ · kesit, uzunluk, adet → toplam kg & ton</div>
+      <div class="grid c3">
+        <div>
+          <label>Kesit Tipi</label>
+          <select id="mShape">
+            <option value="round">Yuvarlak (çap)</option>
+            <option value="square">Kare (a × a)</option>
+            <option value="plate">Sac / Plaka (en × kalınlık)</option>
+          </select>
+        </div>
+        <div id="mDimA_wrap">
+          <label id="mDimA_label">Çap (mm)</label>
+          <input type="number" id="mDimA" value="20" step="any">
+        </div>
+        <div id="mDimB_wrap" style="display:none">
+          <label id="mDimB_label">İkinci Ölçü (mm)</label>
+          <input type="number" id="mDimB" value="10" step="any">
+        </div>
+      </div>
+      <div class="grid c2" style="margin-top:14px">
+        <div>
+          <label>Uzunluk (m)</label>
+          <input type="number" id="mLen" value="1" step="any">
+        </div>
+        <div>
+          <label>Adet</label>
+          <input type="number" id="mQty" value="1" step="1">
+        </div>
+      </div>
+      <div class="result" style="margin-top:16px">
+        <span>Toplam Ağırlık</span>
+        <span><b id="mKg">0</b> kg <span class="orange">/ <span id="mTon">0</span> ton</span></span>
+      </div>
+      <div class="result" style="margin-top:10px">
+        <span>Birim Ağırlık (adet başı)</span>
+        <span><b id="mUnit">0</b> kg</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Beton Hacim</h2>
+      <div class="sub">En, boy, yükseklik (m) → toplam m³</div>
+      <div class="grid c3">
+        <div><label>En (m)</label><input type="number" id="cW" value="1" step="any"></div>
+        <div><label>Boy (m)</label><input type="number" id="cL" value="1" step="any"></div>
+        <div><label>Yükseklik (m)</label><input type="number" id="cH" value="1" step="any"></div>
+      </div>
+      <div class="result" style="margin-top:16px">
+        <span>Toplam Beton Hacmi</span>
+        <span><b id="cM3">0</b> m³</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) ELEKTRİK & GÜÇ -->
+  <section class="tab-panel" id="t3">
+    <div class="card">
+      <h2>Güç Hesaplayıcı</h2>
+      <div class="sub">1 Faz 220V / 3 Faz 380V · V, A → kW & HP</div>
+      <div class="grid c2">
+        <div>
+          <label>Faz Seçimi</label>
+          <select id="ePhase">
+            <option value="1">1 Faz — 220V</option>
+            <option value="3">3 Faz — 380V</option>
+          </select>
+        </div>
+        <div>
+          <label>Voltaj (V)</label>
+          <input type="number" id="eV" value="220" step="any">
+        </div>
+        <div>
+          <label>Akım (A)</label>
+          <input type="number" id="eI" value="10" step="any">
+        </div>
+        <div>
+          <label>Güç Faktörü (cos φ)</label>
+          <input type="number" id="ePF" value="1" step="0.01" min="0" max="1">
+        </div>
+      </div>
+      <div class="result" style="margin-top:16px">
+        <span>Güç</span>
+        <span><b id="eKW">0</b> kW</span>
+      </div>
+      <div class="result" style="margin-top:10px">
+        <span>Beygir Gücü</span>
+        <span><b id="eHP">0</b> HP</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>HP ↔ kW Çevirici</h2>
+      <div class="sub">1 HP ≈ 0.7457 kW</div>
+      <div class="grid c2">
+        <div><label>HP</label><input type="number" id="hpIn" value="1" step="any"></div>
+        <div><label>kW</label><input type="number" id="kwIn" value="0.7457" step="any"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) EĞİM & PİSAGOR -->
+  <section class="tab-panel" id="t4">
+    <div class="card">
+      <h2>Eğim & Pisagor Çözücü</h2>
+      <div class="sub">Yatay mesafe & yükseklik → hipotenüs, açı, % eğim</div>
+      <div class="grid c2">
+        <div><label>Yatay Mesafe (m)</label><input type="number" id="sH" value="10" step="any"></div>
+        <div><label>Yükseklik (m)</label><input type="number" id="sV" value="3" step="any"></div>
+      </div>
+      <div class="result" style="margin-top:16px">
+        <span>Hipotenüs ( eğik uzunluk )</span>
+        <span><b id="sHyp">0</b> m</span>
+      </div>
+      <div class="result" style="margin-top:10px">
+        <span>Açı</span>
+        <span><b id="sDeg">0</b>° <span class="orange">/ %<span id="sPct">0</span> eğim</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) FİYAT RADARI -->
+  <section class="tab-panel" id="t5">
+    <div class="card">
+      <h2>Kampanya & Fiyat Radarı</h2>
+      <div class="sub">Türkçe → Rusça otomatik çevirili arama · Moskova geneli fiyat karşılaştırma</div>
+      <div class="radar-search">
+        <input type="text" id="rQuery" placeholder="Ürün ara... (örn: çelik boru, beton, kablo)">
+        <button class="btn orange" id="rBtn">Radar Tara</button>
+      </div>
+      <div class="translated" id="rTranslated">Çeviri bekleniyor...</div>
+      <div class="radar-links" id="rLinks"></div>
+    </div>
+  </section>
+
+  <!-- 6) STANDART TABLOLAR -->
+  <section class="tab-panel" id="t6">
+    <div class="card">
+      <h2>Metrik Civata Tablosu</h2>
+      <div class="sub">Anahtar ağzı · matkap çapı · sıkma torku (8.8 kalite, kuru)</div>
+      <div style="overflow-x:auto">
+        <table class="std-table">
+          <thead>
+            <tr>
+              <th>Civata</th>
+              <th>Anahtar Ağzı (mm)</th>
+              <th>Matkap Çapı (mm)</th>
+              <th>Sıkma Torku (Nm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>M6</td><td>10</td><td>5.0</td><td>10</td></tr>
+            <tr><td>M8</td><td>13</td><td>6.8</td><td>25</td></tr>
+            <tr><td>M10</td><td>17</td><td>8.5</td><td>49</td></tr>
+            <tr><td>M12</td><td>19</td><td>10.2</td><td>86</td></tr>
+            <tr><td>M16</td><td>24</td><td>13.5</td><td>210</td></tr>
+            <tr><td>M20</td><td>30</td><td>17.5</td><td>410</td></tr>
+            <tr><td>M24</td><td>36</td><td>21.0</td><td>710</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sub" style="margin-top:10px">Not: Tork değerleri yaklaşık olup, malzeme ve yağlama durumuna göre değişir.</div>
+    </div>
+
+    <div class="card">
+      <h2>Boru Çapı Tablosu</h2>
+      <div class="sub">DN · inc · mm karşılıkları</div>
+      <div style="overflow-x:auto">
+        <table class="std-table">
+          <thead>
+            <tr>
+              <th>DN</th>
+              <th>İnc</th>
+              <th>mm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DN15</td><td>1/2"</td><td>21.3</td></tr>
+            <tr><td>DN20</td><td>3/4"</td><td>26.7</td></tr>
+            <tr><td>DN25</td><td>1"</td><td>33.4</td></tr>
+            <tr><td>DN32</td><td>1 1/4"</td><td>42.2</td></tr>
+            <tr><td>DN40</td><td>1 1/2"</td><td>48.3</td></tr>
+            <tr><td>DN50</td><td>2"</td><td>60.3</td></tr>
+            <tr><td>DN80</td><td>3"</td><td>88.9</td></tr>
+            <tr><td>DN100</td><td>4"</td><td>114.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) SAHA NOTU & WHATSAPP RAPORU -->
+  <section class="tab-panel" id="t7">
+    <div class="card">
+      <h2>Saha Notu</h2>
+      <div class="sub">Proje / şantiye notlarınız bu cihazda saklanır (localStorage).</div>
+      <div class="grid c2">
+        <div>
+          <label>Proje / Şantiye</label>
+          <input type="text" id="snProject" placeholder="örn: Moskova Şantiyesi A Blok">
+        </div>
+        <div>
+          <label>Tarih</label>
+          <input type="text" id="snDate" placeholder="örn: 03.12.2026">
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <label>Not</label>
+        <textarea id="snNote" rows="8" placeholder="Saha notunuzu buraya yazın..." style="width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 13px;font-size:14px;outline:none;resize:vertical;font-family:inherit"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn" style="flex:1;min-width:180px" id="snSave">💾 Kaydet</button>
+        <button class="btn orange" style="flex:1;min-width:180px" id="snWhatsapp">🟢 WhatsApp Gönder</button>
+      </div>
+      <div class="result" style="margin-top:14px">
+        <span>Durum</span>
+        <span><b id="snStatus">Hazır</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8) TOPLANTI RUSÇASI (100 KELIME) -->
+  <section class="tab-panel" id="t8">
+    <div class="card">
+      <h2>Toplantı Rusçası — 100 Kelime</h2>
+      <div class="sub">Mühendislik toplantıları ve muhendislik görüşmelerinde en çok kullanılan Rusça-Türkce kelime ve kısa kalıplar. Anlık arama ile internetsiz filtrelenir.</div>
+      <div class="radar-search" style="margin-bottom:14px">
+        <input type="text" id="ruQuery" placeholder="Ara... (Kiril, okunuş veya Türkçe anlam)">
+      </div>
+      <div style="overflow-x:auto">
+        <table class="std-table" id="ruTable">
+          <thead>
+            <tr>
+              <th style="width:55%">Kiril Yazısı · Türkçe Okunuşu</th>
+              <th style="width:45%">Türkçe Anlamı</th>
+            </tr>
+          </thead>
+          <tbody id="ruBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>Mühendis Erkan Alkan Asistanı · Özel Mühendislik ve Saha Yardımcısı · Yerel & çevrimdışı çalışır</footer>
+</div>
+
+<script>
+/* ---------- Tab geçişi ---------- */
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.tab).classList.add('active');
+});
+
+/* ---------- 1) BİRİM ÇEVİRİCİ ---------- */
+function buildConverter(mountId, units, base){
+  // units: [{key,label,factor}]  base = base unit key
+  const mount = document.getElementById(mountId);
+  const rows = {};
+  units.forEach(u=>{
+    const row = document.createElement('div');
+    row.className = 'conv-row';
+    row.innerHTML = `
+      <input type="number" step="any" data-key="${u.key}" placeholder="0">
+      <select data-key="${u.key}">
+        ${units.map(x=>`<option value="${x.key}" ${x.key===u.key?'selected':''}>${x.label}</option>`).join('')}
+      </select>`;
+    mount.appendChild(row);
+    rows[u.key] = row;
+  });
+  function convert(srcKey, val){
+    const src = units.find(u=>u.key===srcKey);
+    const baseVal = val * src.factor; // to base
+    units.forEach(u=>{
+      if(u.key===srcKey) return;
+      const inp = rows[u.key].querySelector('input');
+      inp.value = +(baseVal / u.factor).toPrecision(10);
+    });
+  }
+  units.forEach(u=>{
+    const inp = rows[u.key].querySelector('input');
+    const sel = rows[u.key].querySelector('select');
+    inp.addEventListener('input', ()=>{ if(inp.value!=='') convert(u.key, parseFloat(inp.value)); });
+    sel.addEventListener('change', ()=>{
+      // seçilen birim değişince sadece placeholder güncelle, hesabı bozma
+    });
+  });
+}
+
+buildConverter('lenConv', [
+  {key:'mm',  label:'mm',  factor:0.001},
+  {key:'cm',  label:'cm',  factor:0.01},
+  {key:'m',   label:'m',   factor:1},
+  {key:'inc', label:'inc', factor:0.0254},
+  {key:'ft',  label:'ft',  factor:0.3048}
+]);
+
+buildConverter('presConv', [
+  {key:'bar', label:'Bar', factor:100000},
+  {key:'psi', label:'PSI', factor:6894.757293},
+  {key:'mpa', label:'MPa', factor:1000000},
+  {key:'kpa', label:'kPa', factor:1000}
+]);
+
+buildConverter('forceConv', [
+  {key:'n',   label:'N',   factor:1},
+  {key:'kn',  label:'kN',  factor:1000},
+  {key:'kgf', label:'kgf', factor:9.80665},
+  {key:'nm',  label:'Nm',  factor:1}
+]);
+
+buildConverter('volConv', [
+  {key:'m3',   label:'m³',    factor:1},
+  {key:'litre',label:'Litre', factor:0.001}
+]);
+
+/* ---------- 2) MALZEME & METRAJ ---------- */
+const RHO = 7.85; // g/cm3
+function calcSteel(){
+  const shape = document.getElementById('mShape').value;
+  const A = parseFloat(document.getElementById('mDimA').value)||0;
+  const B = parseFloat(document.getElementById('mDimB').value)||0;
+  const lenM = parseFloat(document.getElementById('mLen').value)||0;
+  const qty = parseFloat(document.getElementById('mQty').value)||0;
+  let areaCm2 = 0; // kesit alanı cm²
+  if(shape==='round'){
+    const rCm = (A/2)/10; // mm -> cm yarıçap
+    areaCm2 = Math.PI*rCm*rCm;
+  }else if(shape==='square'){
+    const aCm = A/10;
+    areaCm2 = aCm*aCm;
+  }else{ // plate
+    areaCm2 = (A/10)*(B/10);
+  }
+  const lenCm = lenM*100;
+  const volCm3 = areaCm2*lenCm;      // adet başı cm³
+  const unitG = volCm3*RHO;          // adet başı gram
+  const unitKg = unitG/1000;
+  const totalKg = unitKg*qty;
+  const totalTon = totalKg/1000;
+  document.getElementById('mKg').textContent = totalKg.toLocaleString('tr-TR',{maximumFractionDigits:3});
+  document.getElementById('mTon').textContent = totalTon.toLocaleString('tr-TR',{maximumFractionDigits:4});
+  document.getElementById('mUnit').textContent = unitKg.toLocaleString('tr-TR',{maximumFractionDigits:3});
+}
+['mShape','mDimA','mDimB','mLen','mQty'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', calcSteel);
+});
+document.getElementById('mShape').addEventListener('change', ()=>{
+  const s = document.getElementById('mShape').value;
+  document.getElementById('mDimB_wrap').style.display = (s==='plate')?'block':'none';
+  document.getElementById('mDimA_label').textContent =
+    s==='round'?'Çap (mm)': s==='square'?'Kenar (mm)':'En (mm)';
+  if(s==='plate') document.getElementById('mDimB_label').textContent='Kalınlık (mm)';
+  calcSteel();
+});
+
+function calcConcrete(){
+  const w = parseFloat(document.getElementById('cW').value)||0;
+  const l = parseFloat(document.getElementById('cL').value)||0;
+  const h = parseFloat(document.getElementById('cH').value)||0;
+  document.getElementById('cM3').textContent = (w*l*h).toLocaleString('tr-TR',{maximumFractionDigits:4});
+}
+['cW','cL','cH'].forEach(id=>document.getElementById(id).addEventListener('input', calcConcrete));
+
+/* ---------- 3) ELEKTRİK & GÜÇ ---------- */
+function calcPower(){
+  const phase = document.getElementById('ePhase').value;
+  const V = parseFloat(document.getElementById('eV').value)||0;
+  const I = parseFloat(document.getElementById('eI').value)||0;
+  let pf = parseFloat(document.getElementById('ePF').value); if(isNaN(pf)) pf=1;
+  const P = (phase==='3' ? Math.sqrt(3)*V*I*pf : V*I*pf); // W
+  const kW = P/1000;
+  const hp = kW/0.7457;
+  document.getElementById('eKW').textContent = kW.toLocaleString('tr-TR',{maximumFractionDigits:3});
+  document.getElementById('eHP').textContent = hp.toLocaleString('tr-TR',{maximumFractionDigits:3});
+}
+['ePhase','eV','eI','ePF'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('input', calcPower);
+  el.addEventListener('change', ()=>{
+    if(id==='ePhase'){
+      document.getElementById('eV').value = (el.value==='3')?380:220;
+    }
+    calcPower();
+  });
+});
+function hpToKw(){
+  const hp = parseFloat(document.getElementById('hpIn').value)||0;
+  document.getElementById('kwIn').value = +(hp*0.7457).toPrecision(6);
+}
+function kwToHp(){
+  const kw = parseFloat(document.getElementById('kwIn').value)||0;
+  document.getElementById('hpIn').value = +(kw/0.7457).toPrecision(6);
+}
+document.getElementById('hpIn').addEventListener('input', hpToKw);
+document.getElementById('kwIn').addEventListener('input', kwToHp);
+
+/* ---------- 4) EĞİM & PİSAGOR ---------- */
+function calcSlope(){
+  const h = parseFloat(document.getElementById('sH').value)||0;
+  const v = parseFloat(document.getElementById('sV').value)||0;
+  const hyp = Math.sqrt(h*h+v*v);
+  const deg = (h===0)?90:(Math.atan2(v,h)*180/Math.PI);
+  const pct = (h===0)?0:(v/h*100);
+  document.getElementById('sHyp').textContent = hyp.toLocaleString('tr-TR',{maximumFractionDigits:3});
+  document.getElementById('sDeg').textContent = deg.toLocaleString('tr-TR',{maximumFractionDigits:2});
+  document.getElementById('sPct').textContent = pct.toLocaleString('tr-TR',{maximumFractionDigits:2});
+}
+['sH','sV'].forEach(id=>document.getElementById(id).addEventListener('input', calcSlope));
+
+/* ---------- 5) FİYAT RADARI ---------- */
+// Basit Türkçe→Rusça sözlük (yerel, çevrimdışı)
+const TR_RU = {
+  'çelik':'сталь','celik':'сталь','demir':'железо','boru':'труба','boru':'труба',
+  'beton':'бетон','kablo':'кабель','kablo':'кабель','sac':'лист','sac':'лист',
+  'profil':'профиль','köşebent':'уголок','kosebent':'уголок','nospa':'полоса',
+  'köşe':'угол','kose':'угол','hırdavat':'крепёж','hirdavat':'крепёж',
+  'vidа':'винт','vida':'винт','somun':'гайка','civata':'болт',
+  'alçı':'гипс','siva':'штукатурка','sıva':'штукатурка','boya':'краска',
+  'kiremit':'кирпич','kirpik':'кирпич','tuğla':'кирпич','tugla':'кирпич',
+  'kum':'песок','çimento':'цемент','cimento':'цемент','kereste':'пиломатериал',
+  'cam':'стекло','seramik':'керамика',' fayans':'плитка','fayans':'плитка',
+  'parke':'паркет','laminat':'ламинат','yalıtım':'изоляция','yalitim':'изоляция',
+  'tesisat':'сантехника','musluk':'смеситель','musluk':'смеситель',
+  'priz':'розетка','anahtar':'выключатель','sigorta':'предохранитель',
+  'ampul':'лампа','led':'светодиод','güneş':'солнечный','gunes':'солнечный',
+  'panel':'панель','kilit':'замок','menteşe':'петля','mentese':'петля',
+  'eldiven':'перчатки','baret':'каска','iş':'работа','is':'работа',
+  'ucuz':'дешёвый','indirimli':'со скидкой','kampanya':'акция','fiyat':'цена',
+  'ucuzluk':'скидка','en':'самый','genel':'общий','tüm':'все','tum':'все',
+  'arama':'поиск','ürün':'товар','urun':'товар','malzeme':'материал',
+  'inşaat':'строительство','insaat':'строительство','yapı':'строение','yapi':'строение'
+};
+function trToRu(text){
+  const t = text.toLocaleLowerCase('tr-TR');
+  let out = t;
+  // çok kelimeli ifadeler önce
+  Object.keys(TR_RU).forEach(k=>{
+    const re = new RegExp('\\b'+k+'\\b','gi');
+    out = out.replace(re, TR_RU[k]);
+  });
+  // kalan latin harfleri boşlukla temizle (basit)
+  return out.trim();
+}
+function renderRadar(){
+  const q = document.getElementById('rQuery').value.trim();
+  const ru = q ? trToRu(q) : '';
+  const trans = document.getElementById('rTranslated');
+  const links = document.getElementById('rLinks');
+  if(!q){
+    trans.innerHTML = 'Çeviri bekleniyor...';
+    links.innerHTML = '';
+    return;
+  }
+  trans.innerHTML = `Türkçe: <b>${q}</b> &nbsp;→&nbsp; Rusça: <b>${ru||'—'}</b>`;
+  const enc = encodeURIComponent(ru||q);
+  const encTr = encodeURIComponent(q);
+  links.innerHTML = `
+    <a class="primary" href="https://ya.ru/products/search?text=${enc}&lr=213" target="_blank" rel="noopener">
+      <span class="name">Moskova Geneli — Tum Fiyatlari Karsilastir</span>
+      <span class="tag">Yandex · lr=213 ↗</span>
+    </a>
+    <a href="https://www.ozon.ru/search/?text=${enc}" target="_blank" rel="noopener">
+      <span class="name">Ozon</span><span class="tag">ozon.ru ↗</span>
+    </a>
+    <a href="https://www.wildberries.ru/catalog/0/search.aspx?search=${enc}" target="_blank" rel="noopener">
+      <span class="name">Wildberries</span><span class="tag">wildberries.ru ↗</span>
+    </a>
+    <a href="https://market.yandex.ru/search?text=${enc}&lr=213" target="_blank" rel="noopener">
+      <span class="name">Yandex Market</span><span class="tag">market.yandex.ru ↗</span>
+    </a>`;
+}
+document.getElementById('rBtn').addEventListener('click', renderRadar);
+document.getElementById('rQuery').addEventListener('keydown', e=>{ if(e.key==='Enter') renderRadar(); });
+document.getElementById('rQuery').addEventListener('input', ()=>{
+  // canlı çeviri önizleme (linkler tıklanınca üretilir)
+  const q = document.getElementById('rQuery').value.trim();
+  if(q) document.getElementById('rTranslated').innerHTML =
+    `Türkçe: <b>${q}</b> &nbsp;→&nbsp; Rusça: <b>${trToRu(q)||'—'}</b>`;
+});
+
+/* ---------- Başlangıç hesapları ---------- */
+calcSteel();
+calcConcrete();
+calcPower();
+calcSlope();
+
+/* ---------- 7) SAHA NOTU & WHATSAPP RAPORU ---------- */
+const SN_KEY = 'mouh_erkan_saha_notu';
+function snLoad(){
+  let data = {};
+  try{ data = JSON.parse(localStorage.getItem(SN_KEY)) || {}; }catch(e){ data = {}; }
+  document.getElementById('snProject').value = data.project || '';
+  document.getElementById('snDate').value = data.date || '';
+  document.getElementById('snNote').value = data.note || '';
+  document.getElementById('snStatus').textContent = data.savedAt ? ('Son kayıt: '+data.savedAt) : 'Hazır';
+}
+function snSave(){
+  const data = {
+    project: document.getElementById('snProject').value,
+    date: document.getElementById('snDate').value,
+    note: document.getElementById('snNote').value,
+    savedAt: new Date().toLocaleString('tr-TR')
+  };
+  try{
+    localStorage.setItem(SN_KEY, JSON.stringify(data));
+    document.getElementById('snStatus').textContent = 'Kaydedildi: ' + data.savedAt;
+  }catch(e){
+    document.getElementById('snStatus').textContent = 'Kayıt hatası!';
+  }
+}
+function snWhatsapp(){
+  const project = document.getElementById('snProject').value.trim() || 'Proje belirtilmedi';
+  const date = document.getElementById('snDate').value.trim() || new Date().toLocaleDateString('tr-TR');
+  const note = document.getElementById('snNote').value.trim();
+  if(!note){
+    document.getElementById('snStatus').textContent = 'Not boş — gönderilemedi';
+    return;
+  }
+  snSave();
+  const text =
+    `MÜHENDİS ERKAN ALKAN ASİSTANI — SAHA RAPORU\n` +
+    `Proje/Şantiye: ${project}\n` +
+    `Tarih: ${date}\n\n` +
+    `Not:\n${note}`;
+  const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+  window.open(url, '_blank', 'noopener');
+  document.getElementById('snStatus').textContent = 'WhatsApp açıldı';
+}
+document.getElementById('snSave').addEventListener('click', snSave);
+document.getElementById('snWhatsapp').addEventListener('click', snWhatsapp);
+snLoad();
+
+/* ---------- 8) TOPLANTI RUSÇASI (100 KELIME) ---------- */
+const RU_DICT = [
+  ["Проект","proyekt","Proje"],
+  ["Договор","dogovor","Sözleşme"],
+  ["Смета","smeta","Maliyet hesabı / Teklif"],
+  ["Срок","srok","Teslim süresi"],
+  ["Согласовать","soglasovat","Onaylamak"],
+  ["Бюджет","byudjet","Bütçe"],
+  ["Совещание","soveshaniye","Toplantı"],
+  ["Чертеж","chertezh","Teknik çizim"],
+  ["Качество","kachestvo","Kalite"],
+  ["Подпись","podpis","İmza"],
+  ["Контракт","kontrakt","Kontrat / Sözleşme"],
+  ["Заказчик","zakazchik","Müşteri / Sipariş veren"],
+  ["Подрядчик","podryadchik","Alt müteahhit / İştirakçi"],
+  ["Спецификация","spetsifikatsiya","Spesifikasyon"],
+  ["Требование","trebovaniye","Talep / Gereklilik"],
+  ["Изменение","izmenyeniye","Değişiklik"],
+  ["Дополнение","dopolneniye","Ek / Ekleme"],
+  ["Соглашение","soglasheniye","Anlaşma"],
+  ["Приложение","prilozheniye","Ek (belge)"],
+  ["Отчет","otchet","Rapor"],
+  ["Инженер","inzhener","Mühendis"],
+  ["Техник","tekhnik","Teknisyen"],
+  ["Архитектор","arkhitekto","Mimari / Mimarlık"],
+  ["Строительство","stroyeniye","İnşaat"],
+  ["Монтаж","montaj","Montaj"],
+  ["Демонтаж","demontaj","Demontaj"],
+  ["Оборудование","oborudovaniye","Donanım / Ekipman"],
+  ["Материал","material","Malzeme"],
+  ["Компонент","komponent","Bileşen"],
+  ["Деталь","detal","Parça / Detay"],
+  ["Узел","uzel","Montaj birimi / Ünit"],
+  ["Сборка","sborka","Montaj / Sıfırlama"],
+  ["Размер","razmer","Ölçü / Boyut"],
+  ["Диаметр","diametr","Çap"],
+  ["Длина","dlina","Uzunluk"],
+  ["Ширина","shirina","Genişlik"],
+  ["Высота","vysota","Yükseklik"],
+  ["Толщина","tolkhina","Kalınlık"],
+  ["Вес","ves","Ağırlık"],
+  ["Цвет","tsvet","Renk"],
+  ["Встреча","vstrecha","Görüşme / Buluşma"],
+  ["Агентство","agentstvo","Ajans / Büro"],
+  ["Презентация","prezentatsiya","Sunum"],
+  ["Доклад","doklad","Sunum / Bildiri"],
+  ["Вопрос","vopros","Soru"],
+  ["Ответ","otvet","Cevap"],
+  ["Обсуждение","obsuzhdeniye","Tartışma / Görüşme"],
+  ["Решение","resheniye","Çözüm / Karar"],
+  ["Проблема","problema","Sorun / Problem"],
+  ["Решение проблемы","resheniye problemi","Sorun çözümü"],
+  ["Замечание","zamchaniye","Görüş / Not / Eleştiri"],
+  ["Предложение","predlozheniye","Öneri / Teklif"],
+  ["Подтверждение","podtverzhdeniye","Onay / Doğrulama"],
+  ["Подтверждено","podtverzhdeno","Onaylandı"],
+  ["Отклонение","otkloneniye","Sapma / Fark"],
+  ["Исключение","iskluchyoniye","İstisna"],
+  ["Приоритет","prioritet","Öncelik"],
+  ["Срок исполнения","srok ispolneniya","Gerçekleştirme süresi"],
+  ["Статус","status","Durum"],
+  ["Этап","etapa","Aşama"],
+  ["Цена","tsena","Fiyat"],
+  ["Стоимость","stoimost","Maliyet / Ücret"],
+  ["Оплата","oplata","Ödeme"],
+  ["Счет","schet","Fatura / Hesap"],
+  ["Платеж","platyezh","Ödeme / Taksit"],
+  ["Расход","rashod","Gider / Harcama"],
+  ["Доход","dokhod","Gelir"],
+  ["Прибыль","pribyl","Kar"],
+  ["Убыток","ubytek","Zarar"],
+  ["Налог","nalog","Vergi"],
+  ["Скидка","skidka","İndirim"],
+  ["Аванс","avans","Avans"],
+  ["Рассрочка","rassrochka","Taksit / Taksitlendirme"],
+  ["Кредит","kredit","Kredi"],
+  ["Госбюджет","gosbyudjet","Devlet bütçesi"],
+  ["Условие","usloviye","Şart / Koşul"],
+  ["Статья","statya","Madde"],
+  ["Пункт","punkt","Madde / Madde altı"],
+  ["Сторона","storona","Taraf / Taraflar"],
+  ["Ответственность","otvetstvennost","Sorumluluk"],
+  ["Гарантия","garantiya","Garanti"],
+  ["Сертификат","sertifikat","Sertifika"],
+  ["Лицензия","litsenziya","Lisans"],
+  ["Разрешение","razresheniye","İzin / Ruhsat"],
+  ["Штраф","shtraf","Ceza / Para cezası"],
+  ["Иск","isk","Dava / Mahkeme davası"],
+  ["Суд","sud","Mahkeme"],
+  ["Истец","istets","Davacı"],
+  ["Ответчик","otvetchik","Davalı"],
+  ["Адвокат","advokat","Avukat"],
+  ["Паспорт","pasaport","Teknik pasaport / Belge"],
+  ["Инструкция","instruktsiya","Talimat / Kullanım kılavuzu"],
+  ["Руководство","rukovodstvo","Kılavuz / Rehber"],
+  ["Норма","norma","Norma / Standart"],
+  ["ГОСТ","GOST","Türk standartı (Rus standartları)"],
+  ["ТУ","TU","Teknik koşullar (Tehnicheskie Usloviya)"],
+  ["Сертификат соответствия","sertifikat sootvetstviya","Uygunluk sertifikası"],
+  ["Декларация","deklaratsiya","Beyan"],
+  ["Маркировка","markirovka","Etiketleme / İşaretleme"],
+  ["Упаковка","upakovka","Ambalaj"]
+];
+function renderRU(){
+  const q = document.getElementById('ruQuery').value.trim();
+  const body = document.getElementById('ruBody');
+  body.innerHTML = '';
+  const term = q ? q.toLocaleLowerCase('tr-TR') : null;
+  RU_DICT.forEach(([ru, pron, meaning])=>{
+    if(!term || (ru+' '+pron+' '+meaning).toLocaleLowerCase('tr-TR').includes(term)){
+      const row = document.createElement('tr');
+      row.innerHTML = `<td><div style="font-weight:700;color:var(--blue);font-size:15px">${ru}</div><div style="font-size:12.5px;color:var(--muted)">${pron}</div></td><td>${meaning}</td>`;
+      body.appendChild(row);
+    }
+  });
+}
+document.getElementById('ruQuery').addEventListener('input', renderRU);
+document.getElementById('ruQuery').addEventListener('keydown', e=>{ if(e.key==='Enter') renderRU(); });
+renderRU();
+</script>
+</body>
+</html>
